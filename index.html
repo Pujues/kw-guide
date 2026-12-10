@@ -1,10 +1,111 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>광운대학교 새내기 안내서</title><style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 80%,#55334d,transparent 55%),radial-gradient(ellipse at 85% 20%,#302c59,transparent 50%),#101321;color:#fff1e5;font-family:system-ui,sans-serif;min-height:100vh}body:before{content:'';position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(circle,#fff9 1px,transparent 1.5px),radial-gradient(circle,#f9c4ac88 1px,transparent 1.5px);background-size:89px 113px,137px 79px;background-position:12px 23px,44px 9px;opacity:.45}header,main,footer{position:relative;max-width:1100px;margin:auto}header{padding:30px 24px;display:flex;justify-content:space-between;gap:12px;font-size:13px;letter-spacing:.12em;color:#e5c6bd}main{display:grid;grid-template-columns: minmax(0, 1fr) minmax(0,1fr);align-items:center;gap:64px;padding:35px 40px 65px}.cover{width:100%;max-width:390px;display:block;margin:auto;box-shadow:12px 20px 65px #0009;border-radius:2px 5px 5px 2px}h1{font-family:serif;font-size:clamp(27px,3.4vw,46px);line-height:1.55;font-weight:500;margin:18px 0}h1 strong{display:block;font-size:1.5em;color:#f6c5b2}p{line-height:1.9;color:#e0cfd4}.eyebrow{font-size:12px;letter-spacing:.25em;color:#efbda8}button,a.action{display:inline-block;border:1px solid #e9bda8;border-radius:6px;padding:14px 25px;font:inherit;text-decoration:none;background:#f3c8b4;color:#261b2e;cursor:pointer}button:hover,a.action:hover{background:#ffe1ce}button:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:4px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.secondary{background:transparent!important;color:#f3c8b4!important}footer{padding:24px;text-align:center;color:#cbb7c5;font-size:12px;border-top:1px solid #ffffff20}dialog{max-width:min(90vw,450px);background:#242037;color:#fff1e5;border:1px solid #d7a899;border-radius:12px;padding:28px}dialog::backdrop{background:#0009}dialog h2{margin-top:0} [hidden]{display:none!important}@media(max-width:700px){header{padding:22px 18px;font-size:11px}main{grid-template-columns:1fr;gap:30px;padding:12px 24px 45px;text-align:center}.cover{max-width:260px}.actions{justify-content:center}h1{font-size:27px}}
-</style></head><body><header><span>KWANGWOON · GUIDEBOOK</span><span>팀 백서화</span></header><main><img class="cover" src="cover.png" alt="광운대학교 새내기 안내서 표지"><section><div class="eyebrow">A NEW JOURNEY BEGINS</div><h1>낭만과 웃음이 피어나는 캠퍼스를 여행하는<br>광운대학교 새내기들을 위한<strong>안내서</strong></h1><p>입시라는 거대한 우주를 항해한 당신, 광운대학교 별에 도착하게 되는데! 새로운 환경에 낯설어하는 당신 앞에 빛나는 안내서 한 권이 기다리고 있다!</p><p>팀 백서화<br><small>이가은, 이송주, 이은수, 전효은, 최환영</small></p><div class="actions"><button id="read">책 읽기　→</button><a id="download" class="action secondary" href="guide.pdf" download hidden>PDF 다운로드</a></div><p id="status" role="status"><small>전자책 공개 준비 중입니다.</small></p></section></main><footer>광운대학교 새내기 안내서 · 팀 백서화</footer><dialog id="notice"><h2>여행을 준비하고 있어요.</h2><p>안내서가 완성되면 이곳에서 읽을 수 있습니다.</p><form method="dialog"><button>닫기</button></form></dialog><script>
+.book-scene {
+  perspective: 1200px;
+  width: 100%;
+  max-width: 390px;
+  margin: auto;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.book-scene:active {
+  cursor: grabbing;
+}
+
+.book {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateY(0deg);
+  transition: transform 0.35s ease-out;
+}
+
+.book .cover {
+  position: relative;
+  width: 100%;
+  max-width: none;
+  border-radius: 2px 5px 5px 2px;
+  transform: translateZ(0px);
+  pointer-events: none;
+}
+
+.book-spine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -22px;
+  width: 22px;
+  background: linear-gradient(
+    90deg, #21182e, #67445e, #33233e
+  );
+  transform-origin: right center;
+  transform: rotateY(-90deg);
+}
+
+.book-pages {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  right: -22px;
+  width: 22px;
+  background: repeating-linear-gradient(
+    90deg, #f3e8d6 0px,
+    #f3e8d6 2px, #c8bba8 3px
+  );
+  transform-origin: left center;
+  transform: rotateY(90deg);
+}
+
+@media (max-width: 700px) {
+  .book-scene {
+    max-width: 260px;
+  }
+}</style></head><body><header><span>KWANGWOON · GUIDEBOOK</span><span>팀 백서화</span></header><main><div class="book-scene" id="bookScene">
+  <div class="book" id="book">
+    <div class="book-spine"></div>
+    <div class="book-pages"></div>
+    <img class="cover" src="cover.png" alt="광운대학교 새내기 안내서 표지" draggable="false">
+  </div>
+</div>><section><div class="eyebrow">A NEW JOURNEY BEGINS</div><h1>낭만과 웃음이 피어나는 캠퍼스를 여행하는<br>광운대학교 새내기들을 위한<strong>안내서</strong></h1><p>입시라는 거대한 우주를 항해한 당신, 광운대학교 별에 도착하게 되는데! 새로운 환경에 낯설어하는 당신 앞에 빛나는 안내서 한 권이 기다리고 있다!</p><p>팀 백서화<br><small>이가은, 이송주, 이은수, 전효은, 최환영</small></p><div class="actions"><button id="read">책 읽기　→</button><a id="download" class="action secondary" href="guide.pdf" download hidden>PDF 다운로드</a></div><p id="status" role="status"><small>전자책 공개 준비 중입니다.</small></p></section></main><footer>광운대학교 새내기 안내서 · 팀 백서화</footer><dialog id="notice"><h2>여행을 준비하고 있어요.</h2><p>안내서가 완성되면 이곳에서 읽을 수 있습니다.</p><form method="dialog"><button>닫기</button></form></dialog><script>
 // PDF가 완성되면 guide.pdf를 같은 폴더에 넣고 false를 true로 바꾸세요.
 const published = false;
 const read = document.getElementById('read');
 if(published){document.getElementById('download').hidden=false;document.getElementById('status').textContent='전자책을 읽을 수 있습니다.';}
 read.addEventListener('click',()=>{if(published){location.href='guide.pdf';}else{document.getElementById('notice').showModal();}});
-</script></body></html>
+const bookScene = document.getElementById('bookScene');
+const book = document.getElementById('book');
+
+let dragging = false;
+let startX = 0;
+
+function rotateBook(angle) {
+  angle = Math.max(-20, Math.min(20, angle));
+  book.style.transform = `rotateY(${angle}deg)`;
+}
+
+bookScene.addEventListener('pointerdown', (e) => {
+  dragging = true;
+  startX = e.clientX;
+  bookScene.setPointerCapture(e.pointerId);
+});
+
+bookScene.addEventListener('pointermove', (e) => {
+  if (dragging) {
+    rotateBook((e.clientX - startX) * 0.25);
+  } else if (e.pointerType === 'mouse') {
+    const rect = bookScene.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width;
+    rotateBook((x - 0.5) * 40);
+  }
+});
+
+function resetBook() {
+  dragging = false;
+  rotateBook(0);
+}
+
+bookScene.addEventListener('pointerup', resetBook);
+bookScene.addEventListener('pointerleave', resetBook);
+bookScene.addEventListener('pointercancel', resetBook);</script></body></html>
