@@ -72,7 +72,7 @@
 // PDF가 완성되면 guide.pdf를 같은 폴더에 넣고 false를 true로 바꾸세요.
 const published = true;
 const read = document.getElementById('read');
-if(published){document.getElementById('download').hidden=false;document.getElementById('status').textContent='전자책을 읽을 수 있습니다.';}
+if(published){document.getElementById('download').hidden=true;document.getElementById('status').textContent='전자책을 읽을 수 있습니다.';}
 read.addEventListener('click',()=>{if(published){location.href='guide.pdf';}else{document.getElementById('notice').showModal();}});
 const bookScene = document.getElementById('bookScene');
 const book = document.getElementById('book');
